@@ -15,7 +15,7 @@ const KEUANGAN_LINKS = [
 ];
 
 const TAIL_LINKS = [
-  { to: '/asisten', label: 'Asisten AI' },
+  { to: '/asisten', label: 'Mas Sido' },
 ];
 
 function KeuanganDropdown({ current }) {
@@ -58,7 +58,37 @@ function KeuanganDropdown({ current }) {
   );
 }
 
-export default function TopNav({ variant = 'full' }) {
+function NotificationBell() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    function onClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    }
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, []);
+
+  return (
+    <div ref={ref} style={{ position: 'relative' }}>
+      <button className="quick-icon-btn" title="Notifikasi" onClick={() => setOpen((o) => !o)}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        </svg>
+        <span className="notif-dot"></span>
+      </button>
+      {open && (
+        <div className="nav-dropdown" style={{ left: 'auto', right: 0, transform: 'none', minWidth: 230 }}>
+          <div style={{ padding: '9px 12px', fontSize: 13, color: 'var(--text-muted)' }}>Belum ada notifikasi baru.</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function TopNav({ variant = 'full', showQuickActions = false }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, profile, signOut } = useAuth();
@@ -85,6 +115,16 @@ export default function TopNav({ variant = 'full' }) {
         )}
 
         <div className="flex-center gap-12" style={{ flex: 'none' }}>
+          {user && showQuickActions && (
+            <div className="topnav-quickactions">
+              <button className="quick-icon-btn" title="Chat dengan Mas Sido" onClick={() => navigate('/asisten')}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </button>
+              <NotificationBell />
+            </div>
+          )}
           {user ? (
             <>
               <button

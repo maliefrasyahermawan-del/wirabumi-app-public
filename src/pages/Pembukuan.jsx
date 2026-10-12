@@ -173,7 +173,7 @@ export default function Pembukuan() {
 
   return (
     <div className="page full-h">
-      <TopNav />
+      <TopNav showQuickActions />
       <div className="wrap-1240" style={{ paddingTop: 34, paddingBottom: 60 }}>
         <div className="flex between" style={{ alignItems: 'baseline', flexWrap: 'wrap', gap: 10, marginBottom: 6 }}>
           <h1 className="serif" style={{ fontWeight: 600, fontSize: 30, letterSpacing: '-0.5px', margin: 0 }}>Pembukuan</h1>

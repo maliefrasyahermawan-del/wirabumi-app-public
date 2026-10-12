@@ -60,6 +60,17 @@ input, textarea, select { font-family: inherit; }
 .brand-name.small { font-size: 16px; }
 .brand-badge { font-size: 12px; font-weight: 700; color: var(--blue-dark); background: var(--blue-light); padding: 4px 11px; border-radius: 999px; letter-spacing: 0.3px; margin-left: 6px; white-space: nowrap; }
 
+.topnav-quickactions { display: flex; align-items: center; gap: 6px; margin-right: 4px; }
+.quick-icon-btn { position: relative; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); }
+.quick-icon-btn:hover { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-lighter); }
+.quick-icon-btn .notif-dot { position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 999px; background: var(--red); border: 1.5px solid var(--white); }
+
+.splash-screen { position: fixed; inset: 0; z-index: 9999; background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.splash-mark { width: 64px; height: 64px; border-radius: 18px; background: var(--blue); display: flex; align-items: center; justify-content: center; color: #0F1B2A; font-weight: 800; font-size: 28px; box-shadow: 0 10px 26px rgba(26,95,168,.25); animation: wbSplashPulse 1.4s ease-in-out infinite; }
+.splash-name { font-weight: 800; font-size: 19px; letter-spacing: 0.5px; color: var(--text); }
+.splash-loading { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-faint); }
+@keyframes wbSplashPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
 .navlinks { flex: 1; display: flex; align-items: center; justify-content: center; gap: 36px; white-space: nowrap; flex-wrap: wrap; row-gap: 8px; }
 .navlink { font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer; background: none; border: none; padding: 0; }
 .navlink:hover { color: var(--blue-dark); }
